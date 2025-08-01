@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Gestión del Cambio con IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            background-color: #EBF5FF;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .cover-section {
+            background: linear-gradient(to bottom, #004AAD, #0A69C4);
+            color: white;
+            flex-direction: column;
+            text-align: center;
+            padding: 2rem;
+        }
+        .slide-container {
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            overflow-x: scroll;
+            width: 100vw;
+            display: flex;
+            height: 100vh;
+        }
+        .slide {
+            scroll-snap-align: start;
+            min-width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            cursor: pointer;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 1rem;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        .nav-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        #nav-left {
+            left: 1rem;
+        }
+        #nav-right {
+            right: 1rem;
+        }
+        .start-btn {
+            background-color: #1B84E7;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        .start-btn:hover {
+            background-color: #0A69C4;
+        }
+    </style>
+</head>
+<body>
+    <div id="slide-container" class="slide-container">
+        <div class="slide cover-section">
+            <div class="max-w-4xl mx-auto p-4 md:p-8">
+                <h1 class="text-4xl md:text-6xl font-black mb-4">Gestión del Cambio: Insights</h1>
+                <p class="text-xl md:text-2xl mt-4">Análisis y el reto del liderazgo para incorporar la Inteligencia Artificial en las organizaciones.</p>
+                <span class="mt-8 text-sm uppercase tracking-widest font-bold">Desplázate para continuar</span>
+                <div class="mt-4 animate-bounce flex justify-center">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <div class="container mx-auto p-4 md:p-8">
+                <section class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-bold text-center mb-2" style="color: #1B84E7;">Antes vs. Ahora: La Compresión del Tiempo</h2>
+                    <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">La Inteligencia Artificial ha provocado una reducción drástica en el tiempo necesario para completar tareas clave. Este gráfico compara el tiempo estimado en días para un ciclo de innovación y en horas para tareas operativas, mostrando la increíble ganancia en eficiencia.</p>
+                    <div class="chart-container">
+                        <canvas id="timeComparisonChart"></canvas>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <div class="container mx-auto p-4 md:p-8">
+                <section>
+                    <h2 class="text-3xl font-bold text-center mb-8" style="color: #1B84E7;">El Gran Reto para los Líderes</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-lg shadow-lg p-6">
+                            <h3 class="text-2xl font-bold mb-4" style="color: #004AAD;">1. Redefinir la Productividad</h3>
+                            <p class="text-gray-600 mb-4">Con la IA, el enfoque del empleado se desplaza de las tareas repetitivas a las actividades estratégicas. La productividad ya no se mide en horas trabajadas, sino en el valor y la innovación generados.</p>
+                            <div class="chart-container h-64 max-h-64">
+                                <canvas id="productivityShiftChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg p-6">
+                            <h3 class="text-2xl font-bold mb-4" style="color: #004AAD;">2. Fomentar una Cultura de Aprendizaje</h3>
+                            <p class="text-gray-600 mb-4">La rápida evolución tecnológica hace que la capacitación continua sea indispensable. Los líderes deben crear un ciclo virtuoso de desarrollo de habilidades para mantener la relevancia y competitividad del equipo.</p>
+                            <div class="flex flex-col items-center justify-center space-y-4">
+                                <div class="text-center p-3 rounded-lg border-2 border-dashed" style="border-color: #59A9F8; color: #0A69C4;">
+                                    <span class="font-bold text-lg">Identificar Brechas</span>
+                                    <p class="text-sm mt-1">Análisis de necesidades y habilidades.</p>
+                                </div>
+                                <span class="text-4xl font-bold" style="color: #59A9F8;">↓</span>
+                                <div class="text-center p-3 rounded-lg border-2 border-dashed" style="border-color: #59A9F8; color: #0A69C4;">
+                                    <span class="font-bold text-lg">Capacitación Continua</span>
+                                    <p class="text-sm mt-1">Desarrollo de nuevas habilidades.</p>
+                                </div>
+                                <span class="text-4xl font-bold" style="color: #59A9F8;">↓</span>
+                                <div class="text-center p-3 rounded-lg border-2 border-dashed" style="border-color: #59A9F8; color: #0A69C4;">
+                                    <span class="font-bold text-lg">Aplicación e Innovación</span>
+                                    <p class="text-sm mt-1">Implementación de nuevos conocimientos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="container mx-auto p-4 md:p-8">
+                <section>
+                    <h2 class="text-3xl font-bold text-center mb-8" style="color: #1B84E7;">El Gran Reto para los Líderes (cont.)</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-lg shadow-lg p-6">
+                            <h3 class="text-2xl font-bold mb-4" style="color: #004AAD;">3. Gestionar el Miedo y la Resistencia</h3>
+                            <p class="text-gray-600 mb-4">La incertidumbre es una reacción natural al cambio. Una comunicación transparente es clave para mostrar que la IA es un complemento, no un reemplazo, diseñado para potenciar las capacidades humanas.</p>
+                            <div class="text-center flex flex-col items-center pt-8">
+                                <div class="text-7xl font-black" style="color: #1B84E7;">75%</div>
+                                <p class="text-lg font-bold mt-2 text-gray-700">De los empleados se sienten empoderados cuando entienden cómo la IA apoya su trabajo.</p>
+                                <div class="text-5xl mt-4" style="color: #8CD1FF;">👤+🤖</div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg p-6">
+                            <h3 class="text-2xl font-bold mb-4" style="color: #004AAD;">4. Entender la Tecnología Estratégicamente</h3>
+                            <p class="text-gray-600 mb-4">No se requiere ser un experto técnico, sino un estratega. Los líderes deben comprender cómo aplicar la IA para generar impacto, medir sus resultados y asegurar un uso ético y responsable.</p>
+                            <div class="flex flex-col items-center text-center space-y-4 pt-4">
+                                <div class="font-bold" style="color: #0A69C4;">Aplicación Estratégica</div>
+                                <span class="text-4xl font-bold" style="color: #59A9F8;">↓</span>
+                                <div class="font-bold" style="color: #0A69C4;">Medición de Impacto</div>
+                                <span class="text-4xl font-bold" style="color: #59A9F8;">↓</span>
+                                <div class="font-bold" style="color: #0A69C4;">Gobernanza Ética</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="container mx-auto p-4 md:p-8">
+                <footer class="text-center py-6 border-t" style="border-color: #8CD1FF;">
+                    <p class="font-bold text-2xl" style="color: #004AAD;">El líder del futuro no solo adopta la IA, sino que inspira a su equipo a navegar la transformación, convirtiendo la velocidad de la tecnología en una ventaja humana.</p>
+                    <a href="https://innovacion-con-clase.github.io/notebooklm/" target="_blank" class="start-btn inline-block mt-4">Iniciar curso de NotebookLM</a>
+                </footer>
+            </div>
+        </div>
+    </div>
+    
+    <button id="nav-left" class="nav-btn hidden">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+    </button>
+    <button id="nav-right" class="nav-btn">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+    </button>
+
+    <script>
+        const brilliantBlues = {
+            dark: '#004AAD',
+            primary: '#0A69C4',
+            accent: '#1B84E7',
+            light: '#59A9F8',
+            lighter: '#8CD1FF',
+            bg: '#EBF5FF'
+        };
+
+        function wrapLabel(label) {
+            if (label.length > 16) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > 16) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            }
+            return label;
+        }
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        const timeComparisonLabels = ['Recopilación de Datos', 'Análisis y Reportes', 'Ciclo de Innovación Organizacional'].map(wrapLabel);
+        const timeComparisonCtx = document.getElementById('timeComparisonChart').getContext('2d');
+        new Chart(timeComparisonCtx, {
+            type: 'bar',
+            data: {
+                labels: timeComparisonLabels,
+                datasets: [{
+                    label: 'Antes (Horas/Días)',
+                    data: [40, 24, 180],
+                    backgroundColor: brilliantBlues.light,
+                    borderColor: brilliantBlues.primary,
+                    borderWidth: 1
+                }, {
+                    label: 'Ahora con IA (Horas/Días)',
+                    data: [1, 0.5, 45],
+                    backgroundColor: brilliantBlues.primary,
+                    borderColor: brilliantBlues.dark,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                           title: tooltipTitleCallback
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Reducción de Tiempo en Tareas Clave'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Tiempo Estimado (Horas/Días)'
+                        }
+                    }
+                }
+            }
+        });
+
+        const productivityShiftCtx = document.getElementById('productivityShiftChart').getContext('2d');
+        new Chart(productivityShiftCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Tareas Estratégicas y Creativas', 'Tareas Repetitivas'],
+                datasets: [{
+                    data: [80, 20],
+                    backgroundColor: [brilliantBlues.primary, brilliantBlues.light],
+                    borderColor: [brilliantBlues.dark, brilliantBlues.primary],
+                    borderWidth: 2,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: {
+                        callbacks: {
+                           title: tooltipTitleCallback
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Nuevo Enfoque del Empleado con IA (%)'
+                    }
+                }
+            }
+        });
+        
+        const slidesContainer = document.getElementById('slide-container');
+        const slides = document.querySelectorAll('.slide');
+        const navLeft = document.getElementById('nav-left');
+        const navRight = document.getElementById('nav-right');
+        const totalSlides = slides.length;
+        
+        function updateNavButtons(currentSlideIndex) {
+            navLeft.style.display = (currentSlideIndex === 0) ? 'none' : 'block';
+            navRight.style.display = (currentSlideIndex === totalSlides - 1) ? 'none' : 'block';
+        }
+
+        function getClosestSlideIndex(scrollLeft) {
+            let closestIndex = 0;
+            let minDistance = Infinity;
+
+            for (let i = 0; i < slides.length; i++) {
+                const slideStart = slides[i].offsetLeft;
+                const distance = Math.abs(scrollLeft - slideStart);
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestIndex = i;
+                }
+            }
+            return closestIndex;
+        }
+
+        function scrollToSlide(index) {
+            slidesContainer.scrollTo({
+                left: slides[index].offsetLeft,
+                behavior: 'smooth'
+            });
+        }
+        
+        let currentSlideIndex = 0;
+
+        navRight.addEventListener('click', () => {
+            currentSlideIndex = getClosestSlideIndex(slidesContainer.scrollLeft);
+            if (currentSlideIndex < totalSlides - 1) {
+                scrollToSlide(currentSlideIndex + 1);
+            }
+        });
+
+        navLeft.addEventListener('click', () => {
+            currentSlideIndex = getClosestSlideIndex(slidesContainer.scrollLeft);
+            if (currentSlideIndex > 0) {
+                scrollToSlide(currentSlideIndex - 1);
+            }
+        });
+
+        slidesContainer.addEventListener('scroll', () => {
+            let newIndex = getClosestSlideIndex(slidesContainer.scrollLeft);
+            if (newIndex !== currentSlideIndex) {
+                currentSlideIndex = newIndex;
+                updateNavButtons(currentSlideIndex);
+            }
+        });
+        
+        window.onload = () => {
+             updateNavButtons(currentSlideIndex);
+        };
+    </script>
+</body>
+</html>
